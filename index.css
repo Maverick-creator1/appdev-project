@@ -268,6 +268,131 @@
       margin-bottom: 30px;
     }
 
+    .skate-scene {
+      position: relative;
+      height: 188px;
+      margin: -8px 0 24px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(180deg, #eaf1e3 0%, #f7f8f1 68%);
+      box-shadow: 0 12px 30px rgba(45, 57, 48, 0.06);
+    }
+
+    [data-theme="dark"] .skate-scene {
+      background: linear-gradient(180deg, #29372f 0%, #202723 68%);
+    }
+
+    .scene-sun {
+      position: absolute;
+      top: 24px;
+      right: 58px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #f3c66d;
+      box-shadow: 0 0 0 10px rgba(243, 198, 109, 0.12);
+    }
+
+    .scene-cloud {
+      position: absolute;
+      width: 54px;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .scene-cloud::before,
+    .scene-cloud::after {
+      content: "";
+      position: absolute;
+      bottom: 4px;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .scene-cloud::before { left: 9px; width: 18px; height: 18px; }
+    .scene-cloud::after { right: 8px; width: 24px; height: 24px; }
+    .cloud-one { top: 34px; left: 18%; animation: cloud-drift 12s ease-in-out infinite alternate; }
+    .cloud-two { top: 69px; right: 24%; width: 42px; opacity: 0.7; animation: cloud-drift 9s ease-in-out infinite alternate-reverse; }
+
+    .scene-caption {
+      position: absolute;
+      z-index: 2;
+      left: 24px;
+      bottom: 28px;
+      display: grid;
+      color: var(--text);
+    }
+
+    .scene-caption span {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .scene-caption strong {
+      margin-top: 3px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+    }
+
+    .skater {
+      position: absolute;
+      z-index: 3;
+      bottom: 5px;
+      left: -170px;
+      width: 170px;
+      height: 150px;
+      overflow: visible;
+      animation: ride-across 8s linear infinite;
+      filter: drop-shadow(0 7px 5px rgba(45, 57, 48, 0.12));
+    }
+
+    .skater-body { transform-origin: 86px 120px; animation: riding-bounce 0.55s ease-in-out infinite alternate; }
+    .skateboard { transform-origin: 95px 142px; animation: board-roll 0.55s ease-in-out infinite alternate; }
+
+    .scene-road {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 25px;
+      border-top: 2px solid rgba(86, 112, 79, 0.18);
+      background: repeating-linear-gradient(90deg, transparent 0 26px, rgba(86, 112, 79, 0.12) 27px 31px);
+      animation: road-move 1.2s linear infinite;
+    }
+
+    @keyframes ride-across {
+      0% { transform: translateX(-180px) scaleX(1); }
+      46% { transform: translateX(calc(50vw + 120px)) scaleX(1); }
+      50% { transform: translateX(calc(50vw + 120px)) scaleX(-1); }
+      96% { transform: translateX(-180px) scaleX(-1); }
+      100% { transform: translateX(-180px) scaleX(1); }
+    }
+
+    @keyframes riding-bounce {
+      from { transform: translateY(0) rotate(-1deg); }
+      to { transform: translateY(-3px) rotate(1deg); }
+    }
+
+    @keyframes board-roll {
+      from { transform: rotate(-1deg); }
+      to { transform: rotate(1deg); }
+    }
+
+    @keyframes road-move {
+      from { background-position-x: 0; }
+      to { background-position-x: -31px; }
+    }
+
+    @keyframes cloud-drift {
+      from { transform: translateX(-8px); }
+      to { transform: translateX(18px); }
+    }
+
     .eyebrow {
       margin: 0 0 6px;
       color: var(--muted);
