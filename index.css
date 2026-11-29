@@ -429,6 +429,170 @@
     .add-button:hover { background: var(--primary-dark); transform: translateY(-1px); }
     .add-button svg { width: 18px; height: 18px; }
 
+    .commerce-ad {
+      position: relative;
+      height: 148px;
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) 220px 150px;
+      align-items: center;
+      margin: -8px 0 24px;
+      overflow: hidden;
+      border: 1px solid #cfbfa5;
+      border-radius: 18px;
+      padding: 22px 24px 22px 28px;
+      color: #30291f;
+      background:
+        radial-gradient(circle at 78% 20%, rgba(255, 255, 255, 0.72) 0 7%, transparent 8%),
+        linear-gradient(135deg, #eee4cf 0%, #dfd3b7 100%);
+      box-shadow: 0 12px 30px rgba(93, 76, 47, 0.08);
+    }
+
+    [data-theme="dark"] .commerce-ad {
+      border-color: #665d49;
+      color: #28251f;
+      background: linear-gradient(135deg, #d8cba9 0%, #c4b48f 100%);
+    }
+
+    .commerce-ad-close {
+      position: absolute;
+      z-index: 4;
+      top: 10px;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      color: #73664f;
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .commerce-ad-close:hover { color: #30291f; background: rgba(255, 255, 255, 0.9); }
+    .commerce-ad-close svg { width: 14px; height: 14px; }
+
+    .commerce-ad-copy { position: relative; z-index: 2; }
+    .commerce-ad-label {
+      display: block;
+      margin-bottom: 5px;
+      color: #806d4d;
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .commerce-ad h2 {
+      max-width: 420px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(20px, 3vw, 29px);
+      line-height: 1.05;
+      letter-spacing: -0.4px;
+    }
+
+    .commerce-ad-copy p {
+      margin: 7px 0 0;
+      color: #685d49;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .commerce-ad-product {
+      position: relative;
+      height: 118px;
+    }
+
+    .product-shadow {
+      position: absolute;
+      right: 18px;
+      bottom: 10px;
+      width: 160px;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(79, 69, 50, 0.14);
+      filter: blur(3px);
+    }
+
+    .product-bottle {
+      position: absolute;
+      z-index: 2;
+      right: 78px;
+      bottom: 18px;
+      width: 52px;
+      height: 82px;
+      border: 1px solid rgba(91, 79, 57, 0.25);
+      border-radius: 12px 12px 18px 18px;
+      background: linear-gradient(90deg, #b9a77e 0%, #e8dcbf 48%, #b5a57f 100%);
+      box-shadow: 8px 10px 18px rgba(77, 64, 43, 0.12);
+    }
+
+    .product-bottle::before {
+      content: "";
+      position: absolute;
+      left: 13px;
+      top: -16px;
+      width: 26px;
+      height: 18px;
+      border-radius: 4px 4px 2px 2px;
+      background: #5f624d;
+    }
+
+    .product-bottle i {
+      position: absolute;
+      left: 9px;
+      right: 9px;
+      bottom: 19px;
+      height: 25px;
+      border-radius: 3px;
+      background: rgba(255, 250, 235, 0.78);
+    }
+
+    .product-box {
+      position: absolute;
+      z-index: 3;
+      right: 12px;
+      bottom: 18px;
+      width: 74px;
+      height: 58px;
+      border: 1px solid rgba(91, 79, 57, 0.25);
+      border-radius: 5px;
+      background: linear-gradient(135deg, #f7f1e1, #d3c7a9);
+      transform: rotate(-3deg);
+      box-shadow: 8px 10px 18px rgba(77, 64, 43, 0.13);
+    }
+
+    .product-box i {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      width: 48px;
+      height: 5px;
+      border-radius: 999px;
+      background: #969b7a;
+      box-shadow: 0 12px 0 rgba(150, 155, 122, 0.65);
+    }
+
+    .commerce-ad-button {
+      position: relative;
+      z-index: 3;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 11px;
+      color: #fdfbf4;
+      background: #56614a;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 8px 18px rgba(73, 84, 62, 0.16);
+    }
+
+    .commerce-ad-button:hover { background: #424e3b; transform: translateY(-1px); }
+    .commerce-ad-button svg { width: 16px; height: 16px; }
+
     .toolbar {
       display: flex;
       align-items: center;
@@ -621,6 +785,23 @@
       h1 { font-size: 38px; }
       .add-button { min-width: 46px; width: 46px; padding: 0; }
       .add-button span { display: none; }
+      .commerce-ad {
+        height: 166px;
+        grid-template-columns: minmax(0, 1fr) 108px;
+        gap: 4px;
+        margin: -4px 0 18px;
+        padding: 18px 16px;
+      }
+      .commerce-ad h2 { max-width: 280px; font-size: 21px; }
+      .commerce-ad-copy p { max-width: 210px; }
+      .commerce-ad-product { height: 120px; transform: translateX(18px) scale(0.72); transform-origin: right center; }
+      .commerce-ad-button {
+        position: absolute;
+        left: 16px;
+        bottom: 15px;
+        height: 38px;
+        width: 132px;
+      }
       .toolbar { flex-wrap: wrap; }
       .search { max-width: none; flex-basis: 100%; }
       .task { grid-template-columns: 24px minmax(0, 1fr) auto; }

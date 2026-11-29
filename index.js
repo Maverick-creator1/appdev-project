@@ -208,6 +208,11 @@ const STORAGE_KEY = "dayflow.tasks";
     elements.searchInput.addEventListener("input", render);
     elements.categoryFilter.addEventListener("change", render);
 
+    const commerceAd = document.getElementById("commerceAd");
+    document.getElementById("commerceAdClose").addEventListener("click", () => {
+      commerceAd.remove();
+    });
+
     const themeButton = document.getElementById("themeButton");
     function setTheme(theme) {
       document.documentElement.dataset.theme = theme;
