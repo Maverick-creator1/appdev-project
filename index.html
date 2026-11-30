@@ -77,10 +77,17 @@
           <p class="eyebrow" id="dateLabel"></p>
           <h1 id="viewTitle">Today</h1>
         </div>
-        <button class="add-button" id="addButton">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
-          <span>Add task</span>
-        </button>
+        <div class="topbar-actions">
+          <button class="cart-button" id="cartButton" aria-label="Open cart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+            <span>Cart</span>
+            <strong class="cart-count" id="cartCount">0</strong>
+          </button>
+          <button class="add-button" id="addButton">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Add task</span>
+          </button>
+        </div>
       </header>
 
       <aside class="commerce-ad" id="commerceAd" aria-label="Featured ecommerce offer">
@@ -97,10 +104,10 @@
           <span class="product-bottle"><i></i></span>
           <span class="product-box"><i></i></span>
         </div>
-        <a class="commerce-ad-button" href="#taskList">
+        <button class="commerce-ad-button" id="shopEditButton" type="button">
           Shop the edit
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+        </button>
       </aside>
 
       <section class="skate-scene" aria-label="Animated boy riding a skateboard">
@@ -187,6 +194,23 @@
         <button type="submit" class="save-button">Save task</button>
       </div>
     </form>
+  </dialog>
+
+  <dialog class="cart-dialog" id="cartDialog" aria-labelledby="cartTitle">
+    <div class="cart-drawer">
+      <div class="cart-head">
+        <div>
+          <p class="cart-eyebrow">Weekend edit</p>
+          <h2 id="cartTitle">Your cart</h2>
+        </div>
+        <button class="dialog-close" id="cartClose" aria-label="Close cart">&times;</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer">
+        <div class="cart-total"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+        <button class="checkout-button" id="checkoutButton" type="button">Checkout</button>
+      </div>
+    </div>
   </dialog>
 </body>
 </html>

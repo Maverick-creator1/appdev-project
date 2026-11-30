@@ -1,5 +1,10 @@
 const STORAGE_KEY = "dayflow.tasks";
     const THEME_KEY = "dayflow.theme";
+    const CART_KEY = "dayflow.cart";
+    const shopProducts = [
+      { id: "daily-bottle", name: "Daily Hydration Bottle", price: 18, symbol: "B" },
+      { id: "routine-box", name: "Weekend Essentials Box", price: 32, symbol: "E" }
+    ];
     const today = () => {
       const date = new Date();
       const year = date.getFullYear();
@@ -19,6 +24,7 @@ const STORAGE_KEY = "dayflow.tasks";
 
     let tasks = loadTasks();
     let activeView = "today";
+    let cart = loadCart();
 
     const elements = {
       taskList: document.getElementById("taskList"),
@@ -48,6 +54,23 @@ const STORAGE_KEY = "dayflow.tasks";
         localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
       } catch {
         // The app remains usable when browser storage is unavailable.
+      }
+    }
+
+    function loadCart() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CART_KEY));
+        return saved && typeof saved === "object" ? saved : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      } catch {
+        // The cart remains usable for the current session.
       }
     }
 
@@ -212,6 +235,94 @@ const STORAGE_KEY = "dayflow.tasks";
     document.getElementById("commerceAdClose").addEventListener("click", () => {
       commerceAd.remove();
     });
+
+    const cartDialog = document.getElementById("cartDialog");
+    const cartItems = document.getElementById("cartItems");
+
+    function cartCount() {
+      return Object.values(cart).reduce((sum, quantity) => sum + quantity, 0);
+    }
+
+    function updateCart() {
+      const count = cartCount();
+      document.getElementById("cartCount").textContent = count;
+
+      const entries = Object.entries(cart).filter(([, quantity]) => quantity > 0);
+      if (!entries.length) {
+        cartItems.innerHTML = `
+          <div class="cart-empty">
+            <div>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+              <p>Your cart is empty</p>
+            </div>
+          </div>`;
+      } else {
+        cartItems.innerHTML = entries.map(([id, quantity]) => {
+          const product = shopProducts.find(item => item.id === id);
+          if (!product) return "";
+          return `
+            <article class="cart-item" data-product-id="${product.id}">
+              <div class="cart-item-image" aria-hidden="true">${product.symbol}</div>
+              <div>
+                <div class="cart-item-name">${escapeHtml(product.name)}</div>
+                <div class="cart-item-price">$${product.price.toFixed(2)}</div>
+              </div>
+              <div class="quantity-control" aria-label="Quantity for ${escapeHtml(product.name)}">
+                <button type="button" data-action="decrease" aria-label="Decrease quantity">-</button>
+                <span>${quantity}</span>
+                <button type="button" data-action="increase" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="button" class="cart-remove" data-action="remove">Remove</button>
+            </article>`;
+        }).join("");
+      }
+
+      const subtotal = entries.reduce((sum, [id, quantity]) => {
+        const product = shopProducts.find(item => item.id === id);
+        return sum + (product ? product.price * quantity : 0);
+      }, 0);
+      document.getElementById("cartSubtotal").textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById("checkoutButton").disabled = count === 0;
+    }
+
+    function addToCart(productId) {
+      cart[productId] = (cart[productId] || 0) + 1;
+      saveCart();
+      updateCart();
+      cartDialog.showModal();
+    }
+
+    document.getElementById("cartButton").addEventListener("click", () => cartDialog.showModal());
+    document.getElementById("cartClose").addEventListener("click", () => cartDialog.close());
+    document.getElementById("shopEditButton").addEventListener("click", () => addToCart("daily-bottle"));
+    document.getElementById("checkoutButton").addEventListener("click", () => {
+      if (!cartCount()) return;
+      cart = {};
+      saveCart();
+      updateCart();
+      cartDialog.close();
+      document.getElementById("cartButton").focus();
+    });
+
+    cartItems.addEventListener("click", event => {
+      const actionButton = event.target.closest("[data-action]");
+      const item = event.target.closest(".cart-item");
+      if (!actionButton || !item) return;
+      const id = item.dataset.productId;
+      const action = actionButton.dataset.action;
+
+      if (action === "increase") cart[id] = (cart[id] || 0) + 1;
+      if (action === "decrease") cart[id] = (cart[id] || 0) - 1;
+      if (action === "remove" || cart[id] <= 0) delete cart[id];
+      saveCart();
+      updateCart();
+    });
+
+    cartDialog.addEventListener("click", event => {
+      if (event.target === cartDialog) cartDialog.close();
+    });
+
+    updateCart();
 
     const themeButton = document.getElementById("themeButton");
     function setTheme(theme) {
